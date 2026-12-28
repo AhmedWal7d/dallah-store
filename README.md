@@ -76,6 +76,7 @@ dallah-store/
 | GET | `/api/payments/paymob/return` | verifies redirect HMAC → marks paid → redirects to the store |
 | POST | `/api/payments/paymob/webhook` | verifies callback HMAC → updates order |
 | GET/POST/PUT/DELETE | `/api/admin/products...`, `/api/admin/categories...`, `/api/admin/orders...` | admin only |
+| POST | `/api/newsletter` | stores a storefront email signup |
 
 ## Running locally
 
@@ -83,13 +84,13 @@ dallah-store/
 cp server/.env.example server/.env    # fill DATABASE_URL, JWT_SECRET, admin + Paymob keys
 npm --prefix server install
 npm --prefix web install
-npm --prefix server run migrate       # apply SQL migrations
+npm --prefix server run migrate       # apply SQL migrations (also applied manually to the live DB)
 npm --prefix server run seed          # seed catalogue + admin account
 npm --prefix server run dev           # API on :4000
 npm --prefix web run dev              # Vite on :5173 (proxies /api)
 ```
 
-Production build (what Render runs):
+Production build (what Vercel runs, via `api/index.js` + `vercel.json`):
 
 ```bash
 npm run build     # installs server deps, builds the React app into web/dist
