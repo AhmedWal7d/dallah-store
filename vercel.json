@@ -4,7 +4,10 @@
   "buildCommand": "npm --prefix web run build",
   "functions": {
     "api/index.js": {
-      "includeFiles": "web/dist/**",
+      "includeFiles": [
+        "web/dist/**",
+        "server/db/migrations/**"
+      ],
       "maxDuration": 30
     }
   },
