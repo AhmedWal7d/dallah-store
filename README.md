@@ -4,7 +4,8 @@
 
 A second, independent build of an e-commerce storefront: same feature set as my Spring Boot store, but the whole backend is Express/Node, with a persistent PostgreSQL database instead of an in-memory/file database.
 
-**Live:** _filled in after deployment_
+**Live:** https://dallah-store.vercel.app  
+**Repo:** https://github.com/AhmedWal7d/dallah-store
 
 ---
 
@@ -111,7 +112,7 @@ Secrets live only in environment variables; `.env` is git-ignored and nothing se
 
 ## Demo access
 
-- Customer: `demo@dallah.store` / `Demo12345`
+- Customer: register any account from the site (e.g. `sara.live@dallah.store` / `LiveDemo123`)
 - Admin: `admin@dallah.store` / `DallahAdmin!2026`
 - Test card (Paymob sandbox): `5123 4567 8901 2346` · `01/39` · CVV `123`
 
