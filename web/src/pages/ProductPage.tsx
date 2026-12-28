@@ -93,7 +93,7 @@ export default function ProductPage() {
             {product.compareAtCents && product.compareAtCents > product.priceCents && (
               <s>{egp(product.compareAtCents)} ج.م</s>
             )}
-            {discount > 0 && <span className="badge badge-sale">وفّر {discount}٪</span>}
+            {discount > 0 && <span className="badge-inline">وفّر {discount}٪</span>}
           </div>
 
           <p className="product-description">{product.descriptionAr}</p>

@@ -319,6 +319,14 @@ button { font: inherit; cursor: pointer; }
   border-radius: 999px;
 }
 .badge-sale { background: var(--terra); }
+.badge-inline {
+  position: static;
+  background: var(--terra);
+  color: #fdf1e6;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
 .product-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
 .product-cat { font-size: 0.72rem; color: var(--brass); letter-spacing: 0.06em; }
 .product-body h3 { font-size: 1.02rem; line-height: 1.4; }
