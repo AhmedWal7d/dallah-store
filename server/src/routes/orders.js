@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { query, withTransaction } from '../db/pool.js';
 import { requireAuth } from '../middleware/auth.js';
 import { config } from '../config.js';
-import { ApiError, asyncHandler } from '../utils/http.js';
+import { ApiError, asyncHandler, publicOrigin } from '../utils/http.js';
 import { toOrder } from '../utils/serialize.js';
 import { readCart, totalsFor } from '../services/cart.js';
 import { createIntention } from '../services/paymob.js';
@@ -83,8 +83,8 @@ router.post(
       intention = await createIntention({
         order: order.row,
         user: req.user,
-        returnUrl: config.publicBaseUrl,
-        notificationUrl: config.publicBaseUrl,
+        returnUrl: publicOrigin(req),
+        notificationUrl: publicOrigin(req),
       });
     } catch (err) {
       await query(`UPDATE orders SET status = 'failed', updated_at = now() WHERE id = $1`, [order.row.id]);

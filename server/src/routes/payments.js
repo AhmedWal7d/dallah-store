@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { query } from '../db/pool.js';
 import { config, isPaymobConfigured } from '../config.js';
-import { asyncHandler } from '../utils/http.js';
+import { asyncHandler, publicOrigin } from '../utils/http.js';
 import { clearCart } from '../services/cart.js';
 import { hmacFromCallback, hmacFromRedirect, safeEqual } from '../services/paymob.js';
 
@@ -55,7 +55,7 @@ router.get(
     const reference = String(req.query.ref || req.query.merchant_order_id || '');
     const order = await findOrder(reference);
     const back = (status) =>
-      res.redirect(302, `${config.publicBaseUrl}/checkout/result?ref=${encodeURIComponent(reference)}&state=${status}`);
+      res.redirect(302, `${publicOrigin(req)}/checkout/result?ref=${encodeURIComponent(reference)}&state=${status}`);
 
     if (!order) return back('unknown');
     if (order.status === 'paid') return back('paid');
