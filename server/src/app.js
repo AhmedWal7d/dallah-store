@@ -1,5 +1,6 @@
 import express from 'express';
 import helmet from 'helmet';
+import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config, isPaymobConfigured } from './config.js';
@@ -15,7 +16,18 @@ import paymentRoutes from './routes/payments.js';
 import adminRoutes from './routes/admin.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const webDist = join(here, '../../web/dist');
+
+/** Works for a plain Node process and for a serverless bundle (Vercel). */
+const resolveWebDist = () => {
+  const candidates = [
+    join(here, '../../web/dist'),
+    join(process.cwd(), 'web/dist'),
+    join(process.cwd(), 'dist'),
+  ];
+  return candidates.find((candidate) => existsSync(join(candidate, 'index.html'))) || candidates[0];
+};
+
+const webDist = resolveWebDist();
 
 export const app = express();
 
