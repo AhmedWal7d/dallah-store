@@ -14,6 +14,7 @@ import favoritesRoutes from './routes/favorites.js';
 import orderRoutes from './routes/orders.js';
 import paymentRoutes from './routes/payments.js';
 import adminRoutes from './routes/admin.js';
+import newsletterRoutes from './routes/newsletter.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -60,6 +61,7 @@ app.use('/api/cart', cartRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api', newsletterRoutes);
 app.use('/api', orderRoutes);
 app.use('/api', catalogRoutes);
 

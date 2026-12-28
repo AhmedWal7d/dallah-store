@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { api, egp } from '../api';
@@ -8,6 +8,29 @@ export default function HomePage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [featured, setFeatured] = useState<Product[]>([]);
   const [bestsellers, setBestsellers] = useState<Product[]>([]);
+  const [email, setEmail] = useState('');
+  const [newsletter, setNewsletter] = useState<{ state: 'idle' | 'busy' | 'done' | 'error'; message: string }>({
+    state: 'idle',
+    message: '',
+  });
+
+  const subscribe = async (event: FormEvent) => {
+    event.preventDefault();
+    setNewsletter({ state: 'busy', message: '' });
+    try {
+      const result = await api<{ message: string }>('/api/newsletter', {
+        method: 'POST',
+        body: { email, source: 'home' },
+      });
+      setNewsletter({ state: 'done', message: result.message });
+      setEmail('');
+    } catch (error) {
+      setNewsletter({
+        state: 'error',
+        message: error instanceof Error ? error.message : 'تعذّر إكمال الاشتراك، حاول مرة أخرى.',
+      });
+    }
+  };
 
   useEffect(() => {
     api<{ categories: Category[] }>('/api/categories')
@@ -73,6 +96,38 @@ export default function HomePage() {
             </Link>
           )}
           <div className="hero-stamp">محمصة صغيرة · دفعات محدودة</div>
+        </div>
+      </section>
+
+
+      <section className="trust-strip" aria-label="مزايا الشراء من دلّة">
+        <div className="trust-item">
+          <span className="trust-icon">🚚</span>
+          <div>
+            <strong>توصيل مجاني</strong>
+            <p>للطلبات فوق ٦٠٠ ج.م لكل المحافظات</p>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">🔥</span>
+          <div>
+            <strong>تاريخ تحميص على كل كيس</strong>
+            <p>نحمّص كل ثلاثاء ونشحن خلال ٢٤ ساعة</p>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">🔒</span>
+          <div>
+            <strong>دفع آمن بالبطاقة</strong>
+            <p>عبر Paymob، بياناتك لا تُخزَّن عندنا</p>
+          </div>
+        </div>
+        <div className="trust-item">
+          <span className="trust-icon">↩️</span>
+          <div>
+            <strong>استبدال خلال ٧ أيام</strong>
+            <p>لو الكيس مش زي ما تحب، نستبدله</p>
+          </div>
         </div>
       </section>
 
@@ -160,6 +215,79 @@ export default function HomePage() {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+      </section>
+
+      <section className="section testimonials">
+        <header className="section-head">
+          <div>
+            <span className="eyebrow">كلام العملاء</span>
+            <h2>آراء من الكوب الأول</h2>
+          </div>
+        </header>
+        <div className="testimonial-grid">
+          <figure className="testimonial">
+            <blockquote>
+              طلبت الإثيوبيا يرقاتشيف ووصلت بعد يومين من التحميص. أول مرة أشرب قهوة بيتي بطعم المقهى.
+            </blockquote>
+            <figcaption>
+              <strong>مريم ع.</strong>
+              <span>القاهرة · عميلة منذ ٢٠٢٥</span>
+            </figcaption>
+            <span className="testimonial-stars" aria-label="خمس نجوم">★★★★★</span>
+          </figure>
+          <figure className="testimonial">
+            <blockquote>
+              الاشتراك الشهري أنقذ صباحاتي. كل شهر تحميصة مختلفة، وبيوصل قبل ما الكيس القديم يخلص.
+            </blockquote>
+            <figcaption>
+              <strong>كريم ف.</strong>
+              <span>الإسكندرية · مشترك شهري</span>
+            </figcaption>
+            <span className="testimonial-stars" aria-label="خمس نجوم">★★★★★</span>
+          </figure>
+          <figure className="testimonial">
+            <blockquote>
+              اشتريت طقم فناجين القهوة العربية كهدية، والتغليف كان محترم جداً. رجعوا طلبوا تاني.
+            </blockquote>
+            <figcaption>
+              <strong>سلمى ح.</strong>
+              <span>المنصورة · عميلة</span>
+            </figcaption>
+            <span className="testimonial-stars" aria-label="خمس نجوم">★★★★★</span>
+          </figure>
+        </div>
+      </section>
+
+      <section className="newsletter">
+        <div className="newsletter-copy">
+          <span className="eyebrow eyebrow-light">رسالة المحمصة</span>
+          <h2>اعرف التحميصة الجديدة قبل الكل</h2>
+          <p>
+            رسالة واحدة كل أسبوعين: الحبوب الجديدة، وصفات التحضير، وخصم صغير لأول طلب بعد الاشتراك. بدون إزعاج.
+          </p>
+        </div>
+        <form className="newsletter-form" onSubmit={subscribe}>
+          <label htmlFor="newsletter-email">بريدك الإلكتروني</label>
+          <div className="newsletter-row">
+            <input
+              id="newsletter-email"
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="name@example.com"
+              required
+              dir="ltr"
+            />
+            <button className="button button-primary" type="submit" disabled={newsletter.state === 'busy'}>
+              {newsletter.state === 'busy' ? 'جارٍ الاشتراك…' : 'اشترك'}
+            </button>
+          </div>
+          {newsletter.state === 'done' && <p className="newsletter-note ok">{newsletter.message}</p>}
+          {newsletter.state === 'error' && <p className="newsletter-note error">{newsletter.message}</p>}
+          {newsletter.state === 'idle' && (
+            <p className="newsletter-note">نحترم بريدك، ويمكنك إلغاء الاشتراك في أي وقت.</p>
+          )}
+        </form>
       </section>
 
       <section className="subscribe-band">
