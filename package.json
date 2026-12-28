@@ -1,0 +1,15 @@
+{
+  "name": "dallah-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "دلّة — متجر قهوة مختصة: Express API + PostgreSQL + React storefront",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm --prefix server install --omit=dev && npm --prefix web install --include=dev && npm --prefix web run build",
+    "start": "node server/src/server.js",
+    "dev:api": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "migrate": "node server/src/db/migrate.js",
+    "seed": "node server/src/db/seed.js"
+  }
+}
